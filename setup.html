@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trailer to Sawmill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain shop-floor instructions, calm and direct
+   IDEA: a work card pinned up beside the mill
+   PICTURE: the setup animation itself, large, at the top
+   COLOUR and TYPE: sawdust ground, track green, gantry orange; Barlow Condensed titles, Barlow body
+   LAYOUT: title, animation, numbered steps; one column, stacks on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#1d2420);--card:light-dark(#fffdf8,#262e29);--ink:light-dark(#2c2c2a,#ece9e1);--muted:light-dark(#5f5e5a,#b7b4ab);--green:light-dark(#0f6e56,#5dcaa5);--orange:light-dark(#c4501f,#f0997b);--line:light-dark(#dcd6c8,#3a443e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1000px;margin:0 auto}
+h1{font:600 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 20px}
+figure{margin:0;background:#faf9f6;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+[hidden]{display:none!important}
+button{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+h2{font:600 26px/1.1 "Barlow Condensed",sans-serif;margin:32px 0 12px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 56px;position:relative}
+li::before{content:counter(s);position:absolute;left:14px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font:600 17px/30px "Barlow Condensed",sans-serif;text-align:center}
+li b{display:block;font-weight:500}
+li span{color:var(--muted);font-size:15px}
+.note{color:var(--muted);font-size:14px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>From trailer to sawmill</h1>
+  <p class="sub"><a href="index.html" style="color:var(--green)">← Bandmill Designer</a></p>
+  <p class="sub">Accessory B, seen from behind the trailer. Pick whether the wheels come off at the mill; the animation loops and the steps are below.</p>
+  <div class="ctl" role="group" aria-label="Wheels at the mill">
+    <button type="button" data-w="off" aria-pressed="true">Wheels off</button>
+    <button type="button" data-w="on" aria-pressed="false">Wheels left on</button>
+  </div>
+  <figure style="margin-top:14px"><img id="anim" src="trailer-to-sawmill.gif" alt="Animation of the trailer being set up as a sawmill with the wheels off."></figure>
+  <div class="ctl"><button id="replay" type="button">Play from the start</button></div>
+
+  <h2>The steps</h2>
+  <ol data-w="off">
+    <li><b>Packed for the road</b><span>Sections folded up, gantry pinned at the centre, 15″ wheels on.</span></li>
+    <li><b>Crank the four side-wind jacks down</b><span>They lift the trailer about an inch off its tires.</span></li>
+    <li><b>Pull the wheels and fenders</b><span>Cover the hubs to keep sawdust out of the bearings and brakes.</span></li>
+    <li><b>Pin in the four frame legs</b><span>The same 3×3 legs and leveling feet as the track.</span></li>
+    <li><b>Let the jacks down onto the frame legs</b><span>The mill now sits 6½″ lower than on the road. Snug the jacks back onto their pads.</span></li>
+    <li><b>Winch the left section down</b><span>Hand winch on the mast, then pin its legs in at the far end.</span></li>
+    <li><b>Winch the right section down</b><span>Hand winch on the mast, then pin its legs in at the far end.</span></li>
+    <li><b>Pull the four winch masts</b><span>Back off the set bolts, pull the hitch pins and lift them out. They ride in the truck; the sockets stay.</span></li>
+    <li><b>Pin in the six bunks from the truck</b><span>Then drop in the log stops.</span></li>
+    <li><b>Pull the gantry pins and roll it to the loading end</b><span>The tongue goes out on Accessory A as the log ramp.</span></li>
+  </ol>
+  <ol data-w="on" hidden>
+    <li><b>Packed for the road</b><span>Sections folded up, gantry pinned at the centre, 15″ wheels on.</span></li>
+    <li><b>Pin in the four frame legs</b><span>Built 6½″ longer than for wheels off: they carry the trailer at road height.</span></li>
+    <li><b>Crank the four side-wind jacks down onto their pads</b><span>Snug, to steady the corners. Wheels and fenders stay on.</span></li>
+    <li><b>Winch the left section down</b><span>Hand winch on the mast, then pin its legs in at the far end. They're built 6½″ longer for wheels on.</span></li>
+    <li><b>Winch the right section down</b><span>Hand winch on the mast, then pin its legs in at the far end. They're built 6½″ longer for wheels on.</span></li>
+    <li><b>Pull the four winch masts</b><span>Back off the set bolts, pull the hitch pins and lift them out. They ride in the truck; the sockets stay.</span></li>
+    <li><b>Pin in the six bunks from the truck</b><span>Then drop in the log stops.</span></li>
+    <li><b>Pull the gantry pins and roll it to the loading end</b><span>The tongue goes out on Accessory A as the log ramp.</span></li>
+  </ol>
+  <p class="note" id="ready"><b>Ready to saw:</b> 19′ of track, rails about 2′ 0.7″ off the ground.</p>
+  <p class="note">Drawn to the Bandmill Designer's dimensions, simplified. The tongue and log ramp are at the front of the trailer, out of this view.</p>
+</div>
+<script>
+{
+  const img=document.getElementById('anim'),ready=document.getElementById('ready');
+  const GIF={off:'trailer-to-sawmill.gif',on:'trailer-to-sawmill-wheels-on.gif'};
+  const RAILS={off:'2′ 0.7″',on:'2′ 7.2″'};
+  const show=w=>{
+    document.querySelectorAll('button[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
+    document.querySelectorAll('ol[data-w]').forEach(o=>o.hidden=o.dataset.w!==w);
+    img.src=GIF[w];
+    img.alt='Animation of the trailer being set up as a sawmill with the wheels '+(w==='off'?'off.':'left on.');
+    ready.innerHTML='<b>Ready to saw:</b> 19′ of track, rails about '+RAILS[w]+' off the ground.';
+  };
+  document.querySelectorAll('button[data-w]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.w)));
+  document.getElementById('replay').addEventListener('click',()=>{
+    const src=img.getAttribute('src').split('?')[0];
+    img.setAttribute('src',src+'?t='+Date.now());
+  });
+}
+</script>
+</body>
+</html>
