@@ -1,0 +1,142 @@
+{
+  "schema": "bandmill-track/1",
+  "exported": "2026-11-26T14:21:51.988Z",
+  "source": "https://sawmill.paradiserl.com",
+  "units": "in",
+  "axes": {
+    "x": "along track from start end",
+    "y": "across track from centerline, + to the right looking down the track",
+    "z": "up from ground"
+  },
+  "track": {
+    "gauge": 98.68,
+    "length": 271.62,
+    "railTopZ": 16.43,
+    "rails": [
+      {
+        "y": -49.34,
+        "x0": 0,
+        "x1": 271.62
+      },
+      {
+        "y": 49.34,
+        "x0": 0,
+        "x1": 271.62
+      }
+    ],
+    "railProfile": {
+      "name": "Rect tube 4×2×3/16 on edge",
+      "height": 4,
+      "topWidth": 2,
+      "top": "flat",
+      "wheel": "flat-tread, double flange"
+    },
+    "level": "rail tops level and parallel; set with the leveling feet"
+  },
+  "crossties": {
+    "section": "Square tube 3×3×3/16",
+    "length": 104.59,
+    "overhangPastRailCenter": 2.95,
+    "topZ": 12.43,
+    "spacing": 24,
+    "positions": [
+      {
+        "x": 1.48,
+        "leg": true
+      },
+      {
+        "x": 25.48,
+        "leg": false
+      },
+      {
+        "x": 49.48,
+        "leg": true
+      },
+      {
+        "x": 73.48,
+        "leg": false
+      },
+      {
+        "x": 97.48,
+        "leg": true
+      },
+      {
+        "x": 121.48,
+        "leg": false
+      },
+      {
+        "x": 145.48,
+        "leg": true
+      },
+      {
+        "x": 169.48,
+        "leg": false
+      },
+      {
+        "x": 193.48,
+        "leg": true
+      },
+      {
+        "x": 217.48,
+        "leg": false
+      },
+      {
+        "x": 241.48,
+        "leg": true
+      },
+      {
+        "x": 265.48,
+        "leg": false
+      }
+    ]
+  },
+  "bunks": {
+    "section": "Square tube 3×3×3/16",
+    "topZ": 18,
+    "length": 90.81,
+    "spacing": 48,
+    "positions": [
+      41.29,
+      89.29,
+      137.29,
+      185.29,
+      230.33
+    ]
+  },
+  "workZone": {
+    "x0": 39.81,
+    "x1": 231.81,
+    "maxWidth": 30.93,
+    "maxHeightAboveBunk": 27.92,
+    "clearWidthBetweenRails": 95.73
+  },
+  "parking": [
+    {
+      "end": "start",
+      "x0": 0,
+      "x1": 39.81,
+      "use": "saw gantry"
+    },
+    {
+      "end": "far",
+      "x0": 231.81,
+      "x1": 271.62,
+      "use": "second gantry",
+      "maxDepth": 39.81
+    }
+  ],
+  "sawGantry": {
+    "outsideWidth": 101.64,
+    "depth": 28,
+    "heightAboveRail": 65.93,
+    "clearHeightAboveBunk": 61.4,
+    "wheels": {
+      "count": 4,
+      "diameter": 4,
+      "type": "flat-tread, double flange",
+      "track": 98.68,
+      "wheelbase": 25.05
+    }
+  },
+  "feedChain": null
+}

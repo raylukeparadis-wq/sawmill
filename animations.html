@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawmill Animations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#1d2420);--card:light-dark(#fffdf8,#262e29);--ink:light-dark(#2c2c2a,#ece9e1);--muted:light-dark(#5f5e5a,#b7b4ab);--green:light-dark(#0f6e56,#5dcaa5);--line:light-dark(#dcd6c8,#3a443e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1000px;margin:0 auto}
+h1{font:600 clamp(32px,6vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px;text-wrap:balance}
+h2{font:600 28px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+a{color:var(--green)}
+.sub{color:var(--muted);margin:0 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink);font-size:15px}
+section{margin-top:44px;scroll-margin-top:16px}
+figure{margin:10px 0 0;background:#faf9f6;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+.ctl{margin:10px 0 0}
+button{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+details{margin-top:12px}
+summary{cursor:pointer;padding:11px 0;font-weight:500;color:var(--green)}
+ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 54px;position:relative}
+li::before{content:counter(s);position:absolute;left:12px;top:9px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font:600 17px/30px "Barlow Condensed",sans-serif;text-align:center}
+li b{display:block;font-weight:500}
+li span{color:var(--muted);font-size:15px}
+.note{color:var(--muted);font-size:14px;margin-top:40px}
+.player{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.player h2{font-size:24px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green)}
+button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+</style>
+</head>
+<body>
+<div class="band">
+  <p class="sub"><a href="index.html">← Bandmill Designer</a></p>
+  <h1>Sawmill animations</h1>
+  <p class="sub">Every build and setup animation in one place. Play all runs them back to back; below, each one loops on its own.</p>
+  <div class="player" id="all">
+    <h2 id="pl-title">Play all</h2>
+    <p class="sub" id="pl-count"></p>
+    <figure><img id="pl-img" width="640" height="360" alt="The current animation in the play-all list."></figure>
+    <div class="bar" aria-hidden="true"><i id="pl-bar"></i></div>
+    <div class="row">
+      <button type="button" id="pl-prev">Previous</button>
+      <button type="button" id="pl-next">Next</button>
+      <button type="button" id="pl-auto" aria-pressed="true">Auto-advance</button>
+    </div>
+  </div>
+<script>
+{
+  const L=[{gif:'trailer-to-sawmill.gif',title:'Trailer to sawmill: wheels off',ms:18950},{gif:'trailer-to-sawmill-wheels-on.gif',title:'Trailer to sawmill: wheels left on',ms:17660},{gif:'track-welding-order.gif',title:'Track welding order',ms:34800},{gif:'track-assembly.gif',title:'Track assembly',ms:23510},{gif:'gantry-welding-order.gif',title:'Gantry welding order',ms:38500},{gif:'gantry-assembly.gif',title:'Gantry assembly',ms:34470},{gif:'gantry-360.gif',title:'Gantry, all the way around',ms:10080},{gif:'gantry-360-equipped.gif',title:'Gantry, fully equipped',ms:10080},{gif:'first-board.gif',title:'Cutting the first board',ms:18990}];
+  let i=0,t0=0,auto=true;
+  const img=document.getElementById('pl-img'),bar=document.getElementById('pl-bar');
+  const show=k=>{i=(k+L.length)%L.length;img.src=L[i].gif+'?t='+Date.now();img.alt='Animation: '+L[i].title.toLowerCase()+'.';
+    document.getElementById('pl-title').textContent=L[i].title;
+    document.getElementById('pl-count').textContent=(i+1)+' of '+L.length+(auto?' · moves on by itself':'');t0=performance.now();};
+  const tick=now=>{const u=Math.min((now-t0)/L[i].ms,1);bar.style.width=(u*100)+'%';if(auto&&u>=1)show(i+1);requestAnimationFrame(tick);};
+  document.getElementById('pl-prev').onclick=()=>show(i-1);
+  document.getElementById('pl-next').onclick=()=>show(i+1);
+  const ab=document.getElementById('pl-auto');
+  ab.onclick=()=>{auto=!auto;ab.setAttribute('aria-pressed',auto);show(i);};
+  show(0);requestAnimationFrame(tick);
+}
+</script>
+  <h2 style="margin-top:36px">One at a time</h2>
+  <nav aria-label="Animations">
+    <a href="#trailer-off">Trailer to sawmill: wheels off</a>
+    <a href="#trailer-on">Trailer to sawmill: wheels left on</a>
+    <a href="#track-weld">Track welding order</a>
+    <a href="#track-assembly">Track assembly</a>
+    <a href="#gantry-weld">Gantry welding order</a>
+    <a href="#gantry-assembly">Gantry assembly</a>
+    <a href="#gantry-360">Gantry, all the way around</a>
+    <a href="#gantry-360-equipped">Gantry, fully equipped</a>
+    <a href="#first-board">Cutting the first board</a>
+  </nav>
+  <section id="trailer-off">
+    <h2>Trailer to sawmill: wheels off</h2>
+    <p class="sub">Accessory A from behind the trailer, set up with the wheels taken off.</p>
+    <figure><img src="trailer-to-sawmill.gif" loading="lazy" width="640" height="360" alt="Animation: trailer to sawmill: wheels off."></figure>
+    <div class="ctl"><button type="button" data-gif="trailer-to-sawmill.gif">Play from the start</button></div>
+    <details>
+      <summary>The 10 steps</summary>
+      <ol>
+        <li><b>Packed for the road</b><span>Sections folded up, gantry pinned at the centre, 15″ wheels on.</span></li>
+        <li><b>Crank the four side-wind jacks down</b><span>They lift the trailer about an inch off its tires.</span></li>
+        <li><b>Pull the wheels and fenders</b><span>Cover the hubs to keep sawdust out of the bearings and brakes.</span></li>
+        <li><b>Pin in the four frame legs</b><span>The same 3×3 legs and leveling feet as the track.</span></li>
+        <li><b>Let the jacks down onto the frame legs</b><span>The mill now sits 6½″ lower than on the road.</span></li>
+        <li><b>Winch the left section down</b><span>Hand winch on the mast, then pin its legs in at the far end.</span></li>
+        <li><b>Winch the right section down</b><span>Hand winch on the mast, then pin its legs in at the far end.</span></li>
+        <li><b>Pull the four winch masts</b><span>Back off the set bolts, pull the hitch pins, lift them out.</span></li>
+        <li><b>Pin in the six bunks from the truck</b><span>Then drop in the log stops.</span></li>
+        <li><b>Pull the gantry pins and roll it to the loading end</b><span>Rails about 2′ 0.7″ off the ground.</span></li>
+      </ol>
+    </details>
+  </section>
+  <section id="trailer-on">
+    <h2>Trailer to sawmill: wheels left on</h2>
+    <p class="sub">The same setup with the wheels and fenders left on.</p>
+    <figure><img src="trailer-to-sawmill-wheels-on.gif" loading="lazy" width="640" height="360" alt="Animation: trailer to sawmill: wheels left on."></figure>
+    <div class="ctl"><button type="button" data-gif="trailer-to-sawmill-wheels-on.gif">Play from the start</button></div>
+    <details>
+      <summary>The 8 steps</summary>
+      <ol>
+        <li><b>Packed for the road</b><span>Sections folded up, gantry pinned at the centre, 15″ wheels on.</span></li>
+        <li><b>Pin in the four frame legs</b><span>Built 6½″ longer than for wheels off: they carry the trailer at road height.</span></li>
+        <li><b>Crank the four side-wind jacks down onto their pads</b><span>Snug, to steady the corners.</span></li>
+        <li><b>Winch the left section down</b><span>Then pin its legs in at the far end.</span></li>
+        <li><b>Winch the right section down</b><span>Then pin its legs in at the far end.</span></li>
+        <li><b>Pull the four winch masts</b><span>Back off the set bolts, pull the hitch pins, lift them out.</span></li>
+        <li><b>Pin in the six bunks from the truck</b><span>Then drop in the log stops.</span></li>
+        <li><b>Pull the gantry pins and roll it to the loading end</b><span>Rails about 2′ 7.2″ off the ground.</span></li>
+      </ol>
+    </details>
+  </section>
+  <section id="track-weld">
+    <h2>Track welding order</h2>
+    <p class="sub">One 6′ section from above; repeat for every section. Weld numbers match the parts diagrams.</p>
+    <figure><img src="track-welding-order.gif" loading="lazy" width="640" height="360" alt="Animation: track welding order."></figure>
+    <div class="ctl"><button type="button" data-gif="track-welding-order.gif">Play from the start</button></div>
+    <details>
+      <summary>The 13 steps</summary>
+      <ol>
+        <li><b>Leg sockets under the start tie ends (W7)</b><span>Weld with the tie upside down on the bench.</span></li>
+        <li><b>Rail saddles on the start tie's back half (W20)</b><span>They carry the previous section's rail ends.</span></li>
+        <li><b>Lay out the start and middle ties</b><span>On a flat, level table, 36″ apart and parallel.</span></li>
+        <li><b>Set both rails on the ties and tack them</b><span>Clamp first; small tacks at all four crossings.</span></li>
+        <li><b>Square it</b><span>Both diagonals equal within 1/16″.</span></li>
+        <li><b>Weld the rails to the ties (W6)</b><span>Opposite corners in turn, so it pulls evenly.</span></li>
+        <li><b>Gussets at the middle tie (W19)</b><span>Tops at least 1″ below the rail top.</span></li>
+        <li><b>Bunk shelves on the rail inner faces (W12)</b><span>Use a bunk as a spacer so it drops in.</span></li>
+        <li><b>Recheck the diagonals, then the brace (W18)</b><span>Weld it last: it locks the section square.</span></li>
+        <li><b>Build every section the same way</b><span>Identical sections: any one fits any place.</span></li>
+        <li><b>Loose end tie: sockets and saddles (W7, W20)</b><span>Same as a start tie, with no rails.</span></li>
+        <li><b>Bench parts: log stop sockets (W21), leg foot nuts (W8)</b><span>Bunks pin onto the shelves.</span></li>
+        <li><b>Test-fit on level ground</b><span>Bolt the fishplates, pin in the legs, level it.</span></li>
+      </ol>
+    </details>
+  </section>
+  <section id="track-assembly">
+    <h2>Track assembly</h2>
+    <p class="sub">Built from the end tie backward, so each section's rail ends land in saddles already set and level.</p>
+    <figure><img src="track-assembly.gif" loading="lazy" width="640" height="360" alt="Animation: track assembly."></figure>
+    <div class="ctl"><button type="button" data-gif="track-assembly.gif">Play from the start</button></div>
+    <details>
+      <summary>The 9 steps</summary>
+      <ol>
+        <li><b>Set the end tie on a level spot</b><span>Pin in its two legs and level it side to side.</span></li>
+        <li><b>Section 3: pin in its legs, lower it on</b><span>Its rail ends drop into the end tie saddles.</span></li>
+        <li><b>Section 2 the same way</b><span>Its rail ends go into section 3's start tie saddles.</span></li>
+        <li><b>Fishplates on both sides of each rail</b><span>Four bolts per joint side; snug only for now.</span></li>
+        <li><b>Section 1, then its fishplates</b><span>Every section is the same, so the order never changes.</span></li>
+        <li><b>Level every leg with its foot</b><span>Sight down both rails: straight, level, no high joints.</span></li>
+        <li><b>Torque all the fishplate bolts</b><span>Then recheck level; the joints should be flush on top.</span></li>
+        <li><b>Pin in the six bunks</b><span>On the shelves between the rails.</span></li>
+        <li><b>Drop in the log stops</b><span>One in the socket on each bunk.</span></li>
+      </ol>
+    </details>
+  </section>
+  <section id="gantry-weld">
+    <h2>Gantry welding order</h2>
+    <p class="sub">Frame first, then the head carriage. Weld numbers match the parts diagrams.</p>
+    <figure><img src="gantry-welding-order.gif" loading="lazy" width="640" height="360" alt="Animation: gantry welding order."></figure>
+    <div class="ctl"><button type="button" data-gif="gantry-welding-order.gif">Play from the start</button></div>
+    <details>
+      <summary>The 17 steps</summary>
+      <ol>
+        <li><b>Lay out a side frame on a flat table</b><span>Two masts and a side beam. Clamp, square, tack.</span></li>
+        <li><b>Square it</b><span>Diagonals equal within 1/16″.</span></li>
+        <li><b>Weld the masts to the side beam (W1)</b><span>Fillet all around.</span></li>
+        <li><b>Track wheel brackets at the mast feet (W5)</b><span>Both axles on one string line.</span></li>
+        <li><b>Build the second side frame the same</b><span>Mirror image: brackets on the same face.</span></li>
+        <li><b>Stand both side frames on the track</b><span>Wheels on the rails; brace them plumb.</span></li>
+        <li><b>Clamp the top beams across; check square</b><span>Masts plumb, diagonals equal, wheels at gauge.</span></li>
+        <li><b>Weld the top beams to the masts (W1)</b><span>¼″ gussets on both faces of each corner.</span></li>
+        <li><b>Corner braces, front and back (W2)</b><span>Four in all. Then roll it: no binding.</span></li>
+        <li><b>Head carriage on sawhorses</b><span>Carriage rails and head slides, measured off the masts.</span></li>
+        <li><b>Engine mount plate (W9)</b><span>Fillet all around.</span></li>
+        <li><b>Fixed wheel arm, plus gusset (W10)</b><span>Square to the carriage.</span></li>
+        <li><b>Tension slide guide (W4)</b><span>Stitch welds only; keep the slide free.</span></li>
+        <li><b>Debarker arm pivot bracket (W13)</b><span>The arm pivots on a bolt.</span></li>
+        <li><b>Hang the carriage on the masts</b><span>Slides on the mast faces; it must run free.</span></li>
+        <li><b>Lift nut brackets: tack, run it, then weld (W3)</b><span>Run the screws end to end first.</span></li>
+        <li><b>Blade guide arms: tack, align, weld (W11)</b><span>Line them up with the blade path first.</span></li>
+      </ol>
+    </details>
+  </section>
+  <section id="gantry-assembly">
+    <h2>Gantry assembly</h2>
+    <p class="sub">Bolting the parts onto the welded gantry. Part numbers match the parts lists.</p>
+    <figure><img src="gantry-assembly.gif" loading="lazy" width="640" height="360" alt="Animation: gantry assembly."></figure>
+    <div class="ctl"><button type="button" data-gif="gantry-assembly.gif">Play from the start</button></div>
+    <details>
+      <summary>The 13 steps</summary>
+      <ol>
+        <li><b>Track wheels on their axles (part 6)</b><span>Lift the frame, fit the wheels, set it on the rails.</span></li>
+        <li><b>Lift screws into the carriage nuts (part 3)</b><span>Bearings in the top beams, sprockets on top.</span></li>
+        <li><b>Sync chain and crank (parts 11, 12)</b><span>Carriage level side to side before you close the chain.</span></li>
+        <li><b>Wheel shafts in pillow blocks (part 24)</b><span>Drive side on the fixed arm, tension side on the slide.</span></li>
+        <li><b>Band wheels with belt tires (part 4)</b><span>Both wheels in one plane: check with a straightedge.</span></li>
+        <li><b>Engine and clutch on the mount plate (part 13)</b><span>Pulley in line with the drive wheel.</span></li>
+        <li><b>Pulleys and drive belt (part 23)</b><span>Tension the belt; guard it before running.</span></li>
+        <li><b>Blade tensioner on the slide (part 5)</b><span>Back it right off for now.</span></li>
+        <li><b>Roller blade guides on the arms (part 16)</b><span>Leave them loose until the blade is on.</span></li>
+        <li><b>Blade on, tension it, track it (part 15)</b><span>Spin by hand; tilt the tension wheel to track.</span></li>
+        <li><b>Head housing over the wheels (part 14)</b><span>Then set the guides 1/16″ behind the gullets.</span></li>
+        <li><b>Debarker on its pivot arm (parts 29, 30)</b><span>Its cut lines up with the blade path.</span></li>
+        <li><b>Blade lube tank and push handle (parts 25, 28)</b><span>Then check blade height to the bunks.</span></li>
+      </ol>
+    </details>
+  </section>
+  <section id="gantry-360">
+    <h2>Gantry, all the way around</h2>
+    <p class="sub">The basic gantry turning a full circle: manual lift, head and engine on the carriage.</p>
+    <figure><img src="gantry-360.gif" loading="lazy" width="640" height="360" alt="Animation: gantry, all the way around."></figure>
+    <div class="ctl"><button type="button" data-gif="gantry-360.gif">Play from the start</button></div>
+  </section>
+  <section id="gantry-360-equipped">
+    <h2>Gantry, fully equipped</h2>
+    <p class="sub">Powered lift, chain feed, debarker, alternator and lube tank, over a log on the track.</p>
+    <figure><img src="gantry-360-equipped.gif" loading="lazy" width="640" height="360" alt="Animation: gantry, fully equipped."></figure>
+    <div class="ctl"><button type="button" data-gif="gantry-360-equipped.gif">Play from the start</button></div>
+  </section>
+  <section id="first-board">
+    <h2>Cutting the first board</h2>
+    <p class="sub">The equipped gantry takes the slab off, drops 1″ plus the kerf, and cuts the first board.</p>
+    <figure><img src="first-board.gif" loading="lazy" width="640" height="360" alt="Animation: cutting the first board."></figure>
+    <div class="ctl"><button type="button" data-gif="first-board.gif">Play from the start</button></div>
+    <details>
+      <summary>The 7 steps</summary>
+      <ol>
+        <li><b>Lower the head for the opening cut</b><span>Take about 3½″ off the top: the slab.</span></li>
+        <li><b>Engine on, feed forward</b><span>The chain feed pulls the gantry through the log.</span></li>
+        <li><b>Slab off</b><span>Set it aside; the log now has a flat top.</span></li>
+        <li><b>Raise the head and run back</b><span>Blade clear of the wood on the way back.</span></li>
+        <li><b>Lower 1″ plus the kerf</b><span>The powered lift counts the turns for you.</span></li>
+        <li><b>Second pass: the first board</b><span>Same feed speed; let the blade do the work.</span></li>
+        <li><b>First 1″ board off</b><span>Onto the pile next to the slab.</span></li>
+      </ol>
+    </details>
+  </section>
+  <p class="note">Drawn to the Bandmill Designer's default dimensions, simplified.</p>
+</div>
+<script>
+document.querySelectorAll('button[data-gif]').forEach(b=>b.addEventListener('click',()=>{
+  const img=b.closest('section').querySelector('img');
+  img.setAttribute('src',b.dataset.gif+'?t='+Date.now());
+}));
+</script>
+</body>
+</html>
